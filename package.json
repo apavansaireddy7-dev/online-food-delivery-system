@@ -1,0 +1,25 @@
+{
+  "name": "online-food-delivery-backend",
+  "version": "1.0.0",
+  "description": "REST API backend for the Online Food Delivery System (Customer & Admin). Built for local JSON storage with DynamoDB/SNS-ready architecture.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "express",
+    "rest-api",
+    "food-delivery",
+    "jwt",
+    "dynamodb-ready"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
