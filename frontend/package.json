@@ -1,0 +1,16 @@
+{
+  "name": "online-food-delivery-frontend",
+  "version": "1.0.0",
+  "description": "HTML5, CSS3, and Vanilla JavaScript frontend for the Online Food Delivery System (Customer & Admin).",
+  "scripts": {
+    "start": "node -e \"const http=require('http'),fs=require('fs'),path=require('path');const port=Number(process.env.PORT)||3000;const apiTarget=new URL(process.env.API_PROXY_TARGET||'http://127.0.0.1:5000');const root=process.cwd();const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};http.createServer((req,res)=>{const rawUrl=req.url||'/';if(rawUrl==='/api'||rawUrl.startsWith('/api/')){const proxyReq=http.request({hostname:apiTarget.hostname,port:apiTarget.port||80,path:rawUrl,method:req.method,headers:{...req.headers,host:apiTarget.host}},proxyRes=>{res.writeHead(proxyRes.statusCode||502,proxyRes.headers);proxyRes.pipe(res,{end:true});});proxyReq.on('error',()=>{res.writeHead(502,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Backend API is unreachable on '+apiTarget.origin+'. Make sure the backend server is running.'}));});return req.pipe(proxyReq,{end:true});}const cleanUrl=decodeURIComponent(rawUrl.split('?')[0]);const rel=cleanUrl==='/'?'index.html':cleanUrl.replace(/^\\/+/, '');const filePath=path.resolve(root,rel);if(!filePath.startsWith(root+path.sep)&&filePath!==path.join(root,'index.html')){res.writeHead(403);return res.end('Forbidden');}fs.readFile(filePath,(err,data)=>{if(err){res.writeHead(404);return res.end('Not found');}const ext=path.extname(filePath).toLowerCase();res.writeHead(200,{'Content-Type':mime[ext]||'application/octet-stream'});res.end(data);});}).listen(port,()=>console.log('BiteBox Frontend running at http://localhost:'+port+' (proxying /api -> '+apiTarget.origin+')'));\"",
+    "dev": "npm start"
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "vanilla-js",
+    "food-delivery"
+  ],
+  "license": "MIT"
+}

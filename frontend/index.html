@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BiteBox — Fresh Online Food Delivery</title>
+  <meta
+    name="description"
+    content="Order freshly prepared pizzas, burgers, biryani, pasta, tacos, noodles, and desserts from local favorite kitchens with BiteBox online food delivery."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ea580c'/%3E%3Cpath d='M7 20h18M9 20a7 7 0 0 1 14 0M16 9v4M13.5 9h5M8 23.5h16' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="src/css/style.css" />
+</head>
+<body>
+  <!-- ======================== NAVBAR ======================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#home" class="brand" id="nav-logo" data-view="home" aria-label="BiteBox Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 15h16" />
+            <path d="M6 15a6 6 0 0 1 12 0" />
+            <path d="M12 6v3" />
+            <path d="M10 6h4" />
+            <path d="M5 18h14" />
+          </svg>
+        </span>
+        <span class="brand__text">Bite<span>Box</span></span>
+      </a>
+
+      <nav class="navbar__links" id="navbar-links" aria-label="Main navigation">
+        <button type="button" class="nav-link is-active" id="nav-home" data-view="home">Menu</button>
+        <button type="button" class="nav-link" id="nav-orders" data-view="orders">My Orders</button>
+        <button type="button" class="nav-link" id="nav-admin" data-view="admin">Admin Dashboard</button>
+      </nav>
+
+      <div class="navbar__actions">
+        <button type="button" class="btn-cart" id="nav-cart" data-view="cart" aria-label="Open Cart">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="btn-cart__label">Cart</span>
+          <span class="btn-cart__badge" id="cart-badge">0</span>
+        </button>
+
+        <div id="auth-nav-slot" class="auth-nav-slot">
+          <button type="button" class="btn btn--primary btn--sm" id="btn-open-auth">Sign In</button>
+        </div>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <button type="button" class="mobile-nav__link" data-view="home">Menu</button>
+      <button type="button" class="mobile-nav__link" data-view="cart">Cart (<span id="mobile-cart-count">0</span>)</button>
+      <button type="button" class="mobile-nav__link" data-view="orders">My Orders</button>
+      <button type="button" class="mobile-nav__link" data-view="admin">Admin Dashboard</button>
+      <div class="mobile-nav__auth" id="mobile-auth-slot"></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ======================== HOME / MENU VIEW ======================== -->
+    <section id="view-home" class="view is-active">
+      <div class="hero">
+        <img
+          src="src/images/hero-feast.jpg"
+          alt="Freshly delivered feast featuring wood-fired pizza, cheeseburger, noodles, and healthy harvest bowl"
+          class="hero__bg"
+        />
+        <div class="hero__overlay"></div>
+        <div class="container hero__content">
+          <div class="hero__text">
+            <h1 class="hero__title">Fresh food, delivered fast to your door.</h1>
+            <p class="hero__subtitle">
+              Discover hand-crafted dishes from top neighborhood kitchens. Browse categories, customize your cart, and track every order live.
+            </p>
+          </div>
+
+          <form class="hero-search" id="hero-search-form" role="search">
+            <svg class="hero-search__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="food-search-input"
+              class="hero-search__input"
+              placeholder="Search pizza, biryani, burgers, restaurants..."
+              autocomplete="off"
+              aria-label="Search food items"
+            />
+            <button type="submit" class="btn btn--primary" id="hero-search-btn">Find Food</button>
+          </form>
+
+          <div class="hero__highlights">
+            <div class="hero-highlight">
+              <strong>20–30 min</strong>
+              <span>Average delivery</span>
+            </div>
+            <div class="hero-highlight">
+              <strong>9+ Dishes</strong>
+              <span>Freshly prepared daily</span>
+            </div>
+            <div class="hero-highlight">
+              <strong>Live Tracking</strong>
+              <span>Pending to Delivered</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="container section" aria-labelledby="menu-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="menu-heading" class="section-title">Explore the Menu</h2>
+            <p class="section-subtitle" id="menu-results-meta">Showing all freshly prepared dishes</p>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-filters" hidden>Clear filters</button>
+        </div>
+
+        <div class="category-bar" id="category-bar" role="tablist" aria-label="Food categories">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="food-grid" id="food-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="empty-state" id="food-empty-state" hidden>
+          <div class="empty-state__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
+          <h3>No dishes match your search</h3>
+          <p>Try another keyword or reset your category filter to browse the full menu.</p>
+          <button type="button" class="btn btn--primary btn--sm" id="btn-empty-reset">Reset Filters</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ======================== CART VIEW ======================== -->
+    <section id="view-cart" class="view" hidden>
+      <div class="container section">
+        <div class="page-header">
+          <div>
+            <button type="button" class="back-link" data-view="home">← Back to Menu</button>
+            <h1 class="page-title">Your Cart</h1>
+            <p class="page-subtitle">Review your items, adjust quantities, and enter your delivery address.</p>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-cart" hidden>Clear Cart</button>
+        </div>
+
+        <div id="cart-empty" class="empty-state" hidden>
+          <div class="empty-state__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+          </div>
+          <h3>Your cart is empty</h3>
+          <p>Explore our menu and add your favorite meals to get started.</p>
+          <button type="button" class="btn btn--primary" data-view="home">Browse Menu</button>
+        </div>
+
+        <div id="cart-layout" class="cart-layout">
+          <div class="cart-items-card" id="cart-items-list">
+            <!-- Populated dynamically -->
+          </div>
+
+          <aside class="checkout-card" aria-label="Order summary and checkout">
+            <h2 class="checkout-card__title">Order Summary</h2>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Delivery Fee</span>
+                <span id="cart-delivery-fee">$2.99</span>
+              </div>
+              <div class="summary-row summary-row--total">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+              </div>
+            </div>
+
+            <form id="checkout-form" class="checkout-form" novalidate>
+              <div class="form-group">
+                <label for="delivery-address" class="form-label">Delivery Address</label>
+                <textarea
+                  id="delivery-address"
+                  class="form-control"
+                  rows="3"
+                  placeholder="House/Apt number, street name, landmark, city, and ZIP code"
+                  required
+                ></textarea>
+              </div>
+
+              <div id="checkout-auth-notice" class="info-banner" hidden>
+                <p>Please sign in or create a customer account to place your order.</p>
+                <button type="button" class="btn btn--outline btn--sm" id="btn-checkout-signin">Sign In / Register</button>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--block btn--lg" id="btn-place-order">
+                Place Order
+              </button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== ORDER CONFIRMATION VIEW ======================== -->
+    <section id="view-confirmation" class="view" hidden>
+      <div class="container section section--narrow">
+        <div class="confirmation-card" id="confirmation-content">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== MY ORDERS VIEW ======================== -->
+    <section id="view-orders" class="view" hidden>
+      <div class="container section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">My Orders</h1>
+            <p class="page-subtitle">Track the real-time status of your past and active deliveries.</p>
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="btn-refresh-orders">
+            ↻ Refresh Status
+          </button>
+        </div>
+
+        <div id="orders-auth-gate" class="empty-state" hidden>
+          <div class="empty-state__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <h3>Sign in to view your orders</h3>
+          <p>Keep track of your active deliveries and reorder favorites in one click.</p>
+          <button type="button" class="btn btn--primary" id="btn-orders-signin">Sign In / Register</button>
+        </div>
+
+        <div id="orders-empty" class="empty-state" hidden>
+          <div class="empty-state__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+          </div>
+          <h3>No orders yet</h3>
+          <p>Once you place your first order, you can track its preparation and delivery right here.</p>
+          <button type="button" class="btn btn--primary" data-view="home">Order Food Now</button>
+        </div>
+
+        <div id="orders-list" class="orders-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== ADMIN DASHBOARD VIEW ======================== -->
+    <section id="view-admin" class="view" hidden>
+      <!-- Admin Login Screen -->
+      <div id="admin-login-screen" class="container section section--narrow">
+        <div class="auth-panel">
+          <div class="auth-panel__badge">Admin Portal</div>
+          <h1 class="auth-panel__title">Kitchen Admin Sign In</h1>
+          <p class="auth-panel__subtitle">
+            Manage menu items, inspect customer accounts, and update live order statuses.
+          </p>
+
+          <form id="admin-login-form" class="form-stack" novalidate>
+            <div class="form-group">
+              <label for="admin-email" class="form-label">Admin Email</label>
+              <input
+                type="email"
+                id="admin-email"
+                class="form-control"
+                placeholder="admin@bitebox.local"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="admin-password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="admin-password"
+                class="form-control"
+                placeholder="Enter your admin password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block btn--lg" id="btn-admin-login-submit">
+              Sign In to Dashboard
+            </button>
+          </form>
+
+          <div class="auth-panel__note">
+            <strong>Local development setup:</strong> Configure <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> in <code>backend/.env</code> (with <code>ADMIN_SETUP_ENABLED=true</code>) to bootstrap a dev admin account automatically. Production credentials are never hardcoded.
+          </div>
+        </div>
+      </div>
+
+      <!-- Authenticated Admin Dashboard -->
+      <div id="admin-dashboard-content" class="container section" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Admin Dashboard</h1>
+            <p class="page-subtitle">Overview of orders, registered customers, and menu inventory.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn--outline btn--sm" id="btn-admin-refresh">↻ Refresh</button>
+            <button type="button" class="btn btn--primary btn--sm" id="btn-open-add-food">+ Add Food Item</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="admin-kpis">
+          <div class="kpi-card">
+            <span class="kpi-card__label">Total Orders</span>
+            <strong class="kpi-card__value" id="kpi-total-orders">0</strong>
+            <span class="kpi-card__meta" id="kpi-pending-orders">0 pending</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-card__label">Total Customers</span>
+            <strong class="kpi-card__value" id="kpi-total-customers">0</strong>
+            <span class="kpi-card__meta">Registered accounts</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-card__label">Total Food Items</span>
+            <strong class="kpi-card__value" id="kpi-total-food">0</strong>
+            <span class="kpi-card__meta" id="kpi-available-food">0 available</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-card__label">Gross Order Value</span>
+            <strong class="kpi-card__value" id="kpi-revenue">$0.00</strong>
+            <span class="kpi-card__meta">Excluding cancelled</span>
+          </div>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab is-active" id="tab-admin-orders" data-admin-tab="orders" role="tab" aria-selected="true">Orders</button>
+          <button type="button" class="admin-tab" id="tab-admin-food" data-admin-tab="food" role="tab" aria-selected="false">Manage Food</button>
+          <button type="button" class="admin-tab" id="tab-admin-customers" data-admin-tab="customers" role="tab" aria-selected="false">Customers</button>
+        </div>
+
+        <!-- Admin Orders Tab -->
+        <div id="admin-panel-orders" class="admin-panel is-active">
+          <div class="filter-row">
+            <label for="admin-order-status-filter" class="form-label form-label--inline">Filter by status:</label>
+            <select id="admin-order-status-filter" class="form-control form-control--sm form-control--auto">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Preparing">Preparing</option>
+              <option value="Out for Delivery">Out for Delivery</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div id="admin-orders-container" class="admin-orders-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Admin Food Management Tab -->
+        <div id="admin-panel-food" class="admin-panel" hidden>
+          <div class="filter-row">
+            <input
+              type="search"
+              id="admin-food-search"
+              class="form-control form-control--sm form-control--search"
+              placeholder="Search menu items..."
+              aria-label="Search admin food items"
+            />
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dish</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-food-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Customers Tab -->
+        <div id="admin-panel-customers" class="admin-panel" hidden>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Email</th>
+                  <th>Joined</th>
+                  <th>Orders</th>
+                  <th class="text-right">Total Spent</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__text">Bite<span>Box</span></span>
+        <p>Beginner-friendly full-stack Online Food Delivery System built with HTML5, CSS3, Vanilla JS, Node.js, and Express.</p>
+      </div>
+      <div class="footer__meta">
+        <span>Phase 1: Local JSON REST API</span>
+        <span>Phase 2 Ready: AWS EC2 · DynamoDB · IAM · SNS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== CUSTOMER AUTH MODAL ======================== -->
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <button type="button" class="modal__close" id="btn-close-auth-modal" aria-label="Close modal">×</button>
+      <h2 id="auth-modal-title" class="modal__title">Welcome to BiteBox</h2>
+
+      <div class="segmented" role="tablist">
+        <button type="button" class="segmented__btn is-active" id="tab-login" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="segmented__btn" id="tab-register" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <form id="login-form" class="form-stack" novalidate>
+        <div class="form-group">
+          <label for="login-email" class="form-label">Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password" class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn--primary btn--block btn--lg" id="btn-login-submit">Sign In</button>
+      </form>
+
+      <form id="register-form" class="form-stack" hidden novalidate>
+        <div class="form-group">
+          <label for="register-name" class="form-label">Full Name</label>
+          <input type="text" id="register-name" class="form-control" placeholder="Alex Rivera" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="register-email" class="form-label">Email Address</label>
+          <input type="email" id="register-email" class="form-control" placeholder="alex@example.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="register-password" class="form-label">Password</label>
+          <input type="password" id="register-password" class="form-control" placeholder="At least 6 characters" autocomplete="new-password" required />
+        </div>
+        <button type="submit" class="btn btn--primary btn--block btn--lg" id="btn-register-submit">Create Customer Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================== ADD / EDIT FOOD MODAL ======================== -->
+  <div class="modal-backdrop" id="food-modal" hidden>
+    <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="food-modal-title">
+      <button type="button" class="modal__close" id="btn-close-food-modal" aria-label="Close modal">×</button>
+      <h2 id="food-modal-title" class="modal__title">Add New Food Item</h2>
+
+      <form id="food-form" class="form-stack" novalidate>
+        <input type="hidden" id="food-edit-id" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="food-name" class="form-label">Food Name *</label>
+            <input type="text" id="food-name" class="form-control" placeholder="e.g., Spicy Paneer Pizza" required />
+          </div>
+          <div class="form-group">
+            <label for="food-restaurant" class="form-label">Restaurant Name *</label>
+            <input type="text" id="food-restaurant" class="form-control" placeholder="e.g., Napoli Hearth Kitchen" required />
+          </div>
+        </div>
+
+        <div class="form-row form-row--3">
+          <div class="form-group">
+            <label for="food-category" class="form-label">Category *</label>
+            <input
+              type="text"
+              id="food-category"
+              class="form-control"
+              list="category-suggestions"
+              placeholder="e.g., Pizza"
+              required
+            />
+            <datalist id="category-suggestions">
+              <option value="Pizza"></option>
+              <option value="Burgers"></option>
+              <option value="Biryani"></option>
+              <option value="Pasta"></option>
+              <option value="Tacos"></option>
+              <option value="Noodles"></option>
+              <option value="Bowls"></option>
+              <option value="Desserts"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="food-price" class="form-label">Price (USD) *</label>
+            <input type="number" id="food-price" class="form-control" step="0.01" min="0.50" placeholder="12.99" required />
+          </div>
+          <div class="form-group">
+            <label for="food-prep-time" class="form-label">Prep Time</label>
+            <input type="text" id="food-prep-time" class="form-control" placeholder="20-25 min" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="food-description" class="form-label">Description *</label>
+          <textarea
+            id="food-description"
+            class="form-control"
+            rows="2"
+            placeholder="Describe key ingredients, flavors, and sides..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="food-image-preset" class="form-label">Choose Bundled Image</label>
+            <select id="food-image-preset" class="form-control">
+              <option value="">Custom path or URL below</option>
+              <option value="src/images/margherita-pizza.jpg">Margherita Pizza</option>
+              <option value="src/images/pepperoni-pizza.jpg">Pepperoni Pizza</option>
+              <option value="src/images/smash-burger.jpg">Double Smash Burger</option>
+              <option value="src/images/chicken-biryani.jpg">Saffron Chicken Biryani</option>
+              <option value="src/images/pasta-alfredo.jpg">Creamy Alfredo Pasta</option>
+              <option value="src/images/street-tacos.jpg">Street Tacos Trio</option>
+              <option value="src/images/spicy-noodles.jpg">Chili Garlic Noodles</option>
+              <option value="src/images/harvest-bowl.jpg">Avocado Harvest Bowl</option>
+              <option value="src/images/lava-cake.jpg">Chocolate Lava Cake</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="food-image" class="form-label">Image Path or URL *</label>
+            <input
+              type="text"
+              id="food-image"
+              class="form-control"
+              placeholder="src/images/margherita-pizza.jpg"
+              value="src/images/margherita-pizza.jpg"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="image-preview-row">
+          <img id="food-image-preview" src="src/images/margherita-pizza.jpg" alt="Food preview" class="image-preview" />
+          <label class="checkbox-label">
+            <input type="checkbox" id="food-available" checked />
+            <span>Available for customer ordering</span>
+          </label>
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" id="btn-cancel-food-modal">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="btn-save-food">Save Food Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================== DELETE CONFIRM MODAL ======================== -->
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <h2 id="confirm-modal-title" class="modal__title">Delete Food Item?</h2>
+      <p id="confirm-modal-text" class="modal__text">This action will permanently remove this dish from the menu.</p>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost" id="btn-confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn--danger" id="btn-confirm-ok">Delete Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== TOAST CONTAINER ======================== -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="src/js/app.js"></script>
+</body>
+</html>

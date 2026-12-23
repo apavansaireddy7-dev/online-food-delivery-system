@@ -1,0 +1,110 @@
+[
+  {
+    "foodId": "food-1001",
+    "name": "Margherita Wood-Fired Pizza",
+    "restaurant": "Napoli Hearth Kitchen",
+    "description": "Hand-stretched sourdough crust baked with San Marzano tomato sauce, fresh mozzarella fior di latte, basil leaves, and extra-virgin olive oil.",
+    "price": 12.99,
+    "category": "Pizza",
+    "image": "src/images/margherita-pizza.jpg",
+    "rating": 4.8,
+    "prepTime": "20-25 min",
+    "available": true
+  },
+  {
+    "foodId": "food-1002",
+    "name": "Artisan Pepperoni Pizza",
+    "restaurant": "Napoli Hearth Kitchen",
+    "description": "Blistered Neapolitan crust topped with crispy cupped pepperoni, rich crushed tomatoes, melted mozzarella, and fragrant sweet basil.",
+    "price": 14.99,
+    "category": "Pizza",
+    "image": "src/images/pepperoni-pizza.jpg",
+    "rating": 4.9,
+    "prepTime": "22-28 min",
+    "available": true
+  },
+  {
+    "foodId": "food-1003",
+    "name": "Double Smash Cheeseburger",
+    "restaurant": "Ember & Brioche",
+    "description": "Two seared crispy-edge beef patties layered with melted aged cheddar, crisp lettuce, ripe tomato, pickles, and signature smoky orange house sauce with golden fries.",
+    "price": 13.49,
+    "category": "Burgers",
+    "image": "src/images/smash-burger.jpg",
+    "rating": 4.8,
+    "prepTime": "18-22 min",
+    "available": true
+  },
+  {
+    "foodId": "food-1004",
+    "name": "Saffron Chicken Biryani",
+    "restaurant": "Royal Spice House",
+    "description": "Fragrant long-grain basmati rice slow-cooked with tender spiced chicken, saffron strands, caramelized onions, and fresh mint. Served with cool cucumber raita.",
+    "price": 15.99,
+    "category": "Biryani",
+    "image": "src/images/chicken-biryani.jpg",
+    "rating": 4.9,
+    "prepTime": "25-35 min",
+    "available": true
+  },
+  {
+    "foodId": "food-1005",
+    "name": "Creamy Chicken Alfredo Pasta",
+    "restaurant": "Trattoria Verde",
+    "description": "Silky fettuccine ribbons tossed in roasted garlic parmesan cream sauce, crowned with herb-grilled sliced chicken breast and cracked black pepper.",
+    "price": 14.49,
+    "category": "Pasta",
+    "image": "src/images/pasta-alfredo.jpg",
+    "rating": 4.7,
+    "prepTime": "20-25 min",
+    "available": true
+  },
+  {
+    "foodId": "food-1006",
+    "name": "Grilled Street Tacos Trio",
+    "restaurant": "Mesa Fuego Taqueria",
+    "description": "Three warm corn tortillas filled with char-grilled spiced chicken, fresh guacamole, pickled red onions, cilantro, roasted tomato salsa, and charred lime.",
+    "price": 11.49,
+    "category": "Tacos",
+    "image": "src/images/street-tacos.jpg",
+    "rating": 4.7,
+    "prepTime": "15-20 min",
+    "available": true
+  },
+  {
+    "foodId": "food-1007",
+    "name": "Chili Garlic Pork Noodles",
+    "restaurant": "Wok & Flame Street",
+    "description": "Springy wheat noodles wok-tossed in savory roasted chili oil and garlic soy glaze, finished with glazed pork belly, toasted sesame, and crisp scallions.",
+    "price": 12.49,
+    "category": "Noodles",
+    "image": "src/images/spicy-noodles.jpg",
+    "rating": 4.6,
+    "prepTime": "15-22 min",
+    "available": true
+  },
+  {
+    "foodId": "food-1008",
+    "name": "Avocado Harvest Quinoa Bowl",
+    "restaurant": "Sunburst Bowls",
+    "description": "Nutty tri-color quinoa paired with creamy sliced avocado, roasted sweet potato cubes, shelled edamame, purple cabbage slaw, carrots, and lemon tahini dressing.",
+    "price": 10.99,
+    "category": "Bowls",
+    "image": "src/images/harvest-bowl.jpg",
+    "rating": 4.8,
+    "prepTime": "12-18 min",
+    "available": true
+  },
+  {
+    "foodId": "food-1009",
+    "name": "Warm Chocolate Lava Cake",
+    "restaurant": "Sweet Crumb Bakery",
+    "description": "Rich dark chocolate sponge baked to order with a molten fudge center, dusted with powdered sugar and served with fresh raspberries and vanilla bean ice cream.",
+    "price": 7.99,
+    "category": "Desserts",
+    "image": "src/images/lava-cake.jpg",
+    "rating": 4.9,
+    "prepTime": "12-15 min",
+    "available": true
+  }
+]
